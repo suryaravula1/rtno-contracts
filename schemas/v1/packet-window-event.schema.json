@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/suryaravula1/rtno-contracts/schemas/v1/packet-window-event.schema.json",
+  "title": "PacketWindowEvent",
+  "description": "Aggregated network telemetry for a router interface over a fixed time window. One event represents counter and latency statistics for that window, not a single packet.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_time",
+    "router_id",
+    "interface_id",
+    "region",
+    "packet_count",
+    "drop_count",
+    "latency_ms_p50",
+    "latency_ms_p95",
+    "jitter_ms",
+    "protocol",
+    "source"
+  ],
+  "properties": {
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp marking the end of the aggregation window."
+    },
+    "router_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Stable identifier for the router emitting the telemetry."
+    },
+    "interface_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Network interface on the router, such as eth0 or ae1."
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Deployment region or site label, such as us-west or eu-central."
+    },
+    "packet_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total packets observed during the aggregation window."
+    },
+    "drop_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Packets dropped during the aggregation window. Must be less than or equal to packet_count."
+    },
+    "latency_ms_p50": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Median latency in milliseconds for the aggregation window."
+    },
+    "latency_ms_p95": {
+      "type": "number",
+      "minimum": 0,
+      "description": "95th percentile latency in milliseconds for the aggregation window. Should be greater than or equal to latency_ms_p50."
+    },
+    "jitter_ms": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Latency variation in milliseconds for the aggregation window."
+    },
+    "protocol": {
+      "type": "string",
+      "enum": ["tcp", "udp", "icmp", "other"],
+      "description": "Primary protocol represented by the aggregated counters."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Telemetry origin label, such as simulator, netflow, sflow, or ipfix."
+    }
+  }
+}
